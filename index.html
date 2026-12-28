@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APF Management | New Jersey Property Management</title>
+<meta name="description" content="APF manages rent collection, maintenance and renovations for single-family homes and multifamily buildings across New Jersey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#103A32; --green-btn:#15493D; --green-deep:#0B2A24;
+    --cream:#F4E8CC; --cream-bg:#F7F3E8; --gold:#C2A15E;
+    --ink:#122E28; --muted:#5A6B66; --line:#E3E0D5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:16.5px;line-height:1.55}
+  h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px}
+  .eyebrow::before{content:"";width:42px;height:1px;background:var(--gold);display:inline-block}
+  .btn{display:inline-block;padding:15px 30px;border-radius:7px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:opacity .15s}
+  .btn:hover{opacity:.88}
+  .btn-green{background:var(--green-btn);color:#fff}
+  .btn-cream{background:var(--cream);color:var(--green)}
+  .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo svg{width:40px;height:40px;stroke:var(--green);fill:none;stroke-width:1.6}
+  .logo .wordmark{line-height:1}
+  .logo .apf{font-family:'Playfair Display',serif;font-size:29px;letter-spacing:.28em;color:var(--green)}
+  .logo .mgmt{font-size:9.5px;font-weight:600;letter-spacing:.44em;color:var(--green);margin-top:3px}
+  nav.main{display:flex;gap:30px}
+  nav.main a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--green)}
+  nav.main a:hover{color:var(--gold)}
+  .header-right{display:flex;align-items:center;gap:18px}
+  .header-right .btn{padding:11px 22px}
+  .heb{text-decoration:none;font-weight:600;color:var(--green);font-size:15px}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{display:block;width:24px;height:2px;background:var(--green);margin:5px 0}
+
+  /* Hero */
+  .hero{position:relative;background:#061A14 url('hero.jpg') center 38%/cover no-repeat;color:#fff}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,26,20,.90) 0%,rgba(6,26,20,.62) 46%,rgba(6,26,20,.08) 78%);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,rgba(6,26,20,0),rgba(6,26,20,.55));pointer-events:none}
+  .hero-in{position:relative;z-index:2;padding:118px 0 128px;max-width:640px}
+  .hero .eyebrow{color:#E9D9AE}
+  .hero h1{font-size:clamp(46px,6.4vw,80px);line-height:1.06;margin:26px 0 24px;color:#fff}
+  .hero h1 em{font-style:italic;color:var(--cream)}
+  .hero p{font-size:18.5px;line-height:1.6;color:rgba(255,255,255,.92);max-width:520px}
+  .hero-ctas{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap}
+
+  /* Quick access strip */
+  .quick{border-bottom:1px solid var(--line)}
+  .quick-in{display:grid;grid-template-columns:1fr 1fr 1fr}
+  .quick a{display:flex;gap:18px;align-items:flex-start;padding:30px 30px 30px 0;text-decoration:none}
+  .quick a + a{border-left:1px solid var(--line);padding-left:30px}
+  .quick svg{width:34px;height:34px;stroke:var(--green);fill:none;stroke-width:1.4;flex:none;margin-top:4px}
+  .quick .t{font-family:'Playfair Display',serif;font-size:22px;color:var(--green)}
+  .quick .s{color:var(--muted);font-size:14.5px;margin-top:2px}
+
+  section{padding:96px 0}
+  .sec-head h2{font-size:clamp(34px,4vw,48px);color:var(--green);margin:16px 0 10px}
+  .sec-head .note{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:var(--muted)}
+
+  /* Rentals */
+  .rentals{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .rental{border:1px solid var(--line);border-radius:10px;padding:30px 28px;display:flex;flex-direction:column;gap:6px;background:#fff}
+  .rental .addr{font-family:'Playfair Display',serif;font-size:25px;color:var(--green)}
+  .rental .city{color:var(--muted);font-size:15px}
+  .rental .price{font-size:19px;font-weight:600;color:var(--ink);margin:10px 0 4px}
+  .rental .price small{font-weight:400;color:var(--muted)}
+  .rental .btn{margin-top:auto;text-align:center;padding:12px 18px;font-size:14.5px}
+  .rental .spacer{height:14px}
+
+  /* Owners */
+  .owners-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  .owners-grid h2{font-size:clamp(34px,4vw,48px);color:var(--green);margin:16px 0 14px}
+  .owners-grid .lead{color:var(--muted);font-size:17.5px;max-width:520px}
+  .services{margin-top:38px;display:grid;gap:0}
+  .service{padding:20px 0;border-top:1px solid var(--line)}
+  .service:last-child{border-bottom:1px solid var(--line)}
+  .service h3{font-size:21.5px;color:var(--green);margin-bottom:4px}
+  .service p{color:var(--muted);font-size:15.5px}
+  .process{background:var(--cream-bg);border:1px solid #EAE2CC;border-radius:12px;padding:36px 34px}
+  .process h3{font-size:26px;color:var(--green);margin-bottom:22px}
+  .step{display:flex;gap:18px;padding:14px 0}
+  .step + .step{border-top:1px solid #EAE2CC}
+  .step .num{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);color:var(--green);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .step .st{font-weight:600;color:var(--green)}
+  .step .sp{color:var(--muted);font-size:15px}
+  .owners-cta{margin-top:34px}
+
+  /* Residents */
+  .residents{background:var(--cream-bg)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .card{background:#fff;border-radius:12px;padding:32px 28px;box-shadow:0 1px 3px rgba(16,58,50,.06)}
+  .card svg{width:36px;height:36px;stroke:var(--green);fill:none;stroke-width:1.4;margin-bottom:16px}
+  .card h3{font-size:23px;color:var(--green);margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .wide-btn{display:block;text-align:center;margin-top:26px;padding:17px;border-radius:8px;background:var(--green-btn);color:#fff;text-decoration:none;font-weight:600}
+  .wide-btn:hover{opacity:.9}
+
+  /* Contact */
+  .contact{background:var(--green);color:#fff}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .contact .eyebrow{color:#E9D9AE}
+  .contact h2{font-size:clamp(36px,4.4vw,54px);margin:16px 0 12px;color:#fff}
+  .contact .lead{color:rgba(255,255,255,.85);font-size:17.5px;max-width:440px}
+  .contact-lines{margin-top:32px;display:grid;gap:14px;font-size:17px}
+  .contact-lines a{text-decoration:none}
+  .contact-lines .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#C9B98A;font-weight:700}
+  .form-panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:34px 32px}
+  .form-panel label{display:block;font-size:13.5px;font-weight:600;letter-spacing:.04em;margin:16px 0 7px;color:#EDE6D2}
+  .form-panel label:first-child{margin-top:0}
+  .form-panel input,.form-panel textarea{width:100%;padding:13px 14px;border-radius:7px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);color:#fff;font:inherit;font-size:15.5px}
+  .form-panel input::placeholder,.form-panel textarea::placeholder{color:rgba(255,255,255,.45)}
+  .form-panel textarea{min-height:110px;resize:vertical}
+  .form-panel .btn{width:100%;margin-top:22px;text-align:center}
+  .text-instead{display:inline-block;margin-top:16px;color:var(--cream);font-size:15px}
+
+  /* Footer */
+  footer{background:var(--green-deep);color:rgba(255,255,255,.82);padding:64px 0 0}
+  .foot-grid{display:grid;grid-template-columns:1.3fr .7fr .8fr;gap:48px;padding-bottom:48px}
+  footer .logo .apf,footer .logo .mgmt{color:#fff}
+  footer .logo svg{stroke:#fff}
+  .foot-blurb{margin-top:16px;font-size:15px;max-width:340px;color:rgba(255,255,255,.7)}
+  footer h4{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:#C9B98A;margin-bottom:18px}
+  footer ul{list-style:none;display:grid;gap:11px;font-size:15.5px}
+  footer ul a{text-decoration:none}
+  footer ul a:hover{color:var(--cream)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding:20px 0;font-size:13.5px;color:rgba(255,255,255,.55)}
+
+  @media (max-width:900px){
+    nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:18px 28px 24px;gap:16px;border-bottom:1px solid var(--line)}
+    nav.main.open{display:flex}
+    .burger{display:block}
+    .header-right .btn{display:none}
+    .hero-in{padding:84px 0 92px}
+    .quick-in{grid-template-columns:1fr}
+    .quick a + a{border-left:0;padding-left:0}
+    .quick a{padding:22px 0;border-top:1px solid var(--line)}
+    .quick a:first-child{border-top:0}
+    .rentals,.cards{grid-template-columns:1fr}
+    .owners-grid,.contact-grid,.foot-grid{grid-template-columns:1fr}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#top" aria-label="APF Management">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 L24 6 L42 22"/><path d="M11 20 V42 H37 V20"/><path d="M19 42 V28 a5 5 0 0 1 10 0 V42"/></svg>
+      <span class="wordmark"><span class="apf">APF</span><br><span class="mgmt">MANAGEMENT</span></span>
+    </a>
+    <nav class="main" id="mainnav">
+      <a href="#rentals">Available rentals</a>
+      <a href="#owners">For owners</a>
+      <a href="#residents">For residents</a>
+      <a href="#contact">Contact</a>
+      <a href="#owners">Owner login</a>
+    </nav>
+    <div class="header-right">
+      <a class="btn btn-green" href="https://www.rentredi.com" target="_blank" rel="noopener">Resident login</a>
+      <a class="heb" href="#top" lang="he">עברית</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-in">
+      <div class="eyebrow">New Jersey Property Management</div>
+      <h1>Rental homes,<br><em>well cared for.</em></h1>
+      <p>APF manages rent collection, maintenance and renovations for single-family homes and multifamily buildings across New Jersey.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-cream" href="#owners">Manage my property</a>
+        <a class="btn btn-outline" href="#residents">I'm a resident</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="quick">
+  <div class="wrap quick-in">
+    <a href="https://www.rentredi.com" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="27" rx="3"/><line x1="5" y1="19" x2="43" y2="19"/><line x1="11" y1="30" x2="20" y2="30"/></svg>
+      <span><span class="t">Pay rent</span><br><span class="s">View charges and payments</span></span>
+    </a>
+    <a href="https://www.rentredi.com" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48"><path d="M30 8 a9 9 0 1 0 9 12 L24 35 a3.5 3.5 0 0 1-5-5 L34 15 a9 9 0 0 0-4-7z"/><circle cx="15" cy="35" r="2.4"/></svg>
+      <span><span class="t">Request maintenance</span><br><span class="s">Report an issue at home</span></span>
+    </a>
+    <a href="https://www.rentredi.com" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48"><path d="M12 5 h17 l8 8 v30 H12 z"/><path d="M29 5 v8 h8"/><line x1="18" y1="24" x2="31" y2="24"/><line x1="18" y1="31" x2="31" y2="31"/></svg>
+      <span><span class="t">Lease documents</span><br><span class="s">Review shared files and sign</span></span>
+    </a>
+  </div>
+</div>
+
+<section id="rentals">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">For renters</div>
+      <h2>Available rentals</h2>
+      <p class="note">A small portfolio, personally managed — availability changes week to week.</p>
+    </div>
+    <div class="rentals">
+      <div class="rental">
+        <div class="addr">322 Sassafras St</div>
+        <div class="city">Millville, NJ</div>
+        <div class="price">$2,200 <small>/ month</small></div>
+        <div class="spacer"></div>
+        <a class="btn btn-green" href="https://wa.me/17325230101?text=Hi%20APF%2C%20what%20rentals%20are%20available%3F" target="_blank" rel="noopener">Ask about availability on WhatsApp</a>
+      </div>
+      <div class="rental">
+        <div class="addr">108 S Broad St</div>
+        <div class="city">Millville, NJ</div>
+        <div class="price">Ask for details</div>
+        <div class="spacer"></div>
+        <a class="btn btn-green" href="https://wa.me/17325230101?text=Hi%20APF%2C%20what%20rentals%20are%20available%3F" target="_blank" rel="noopener">Ask about availability on WhatsApp</a>
+      </div>
+      <div class="rental">
+        <div class="addr">641 Buck St</div>
+        <div class="city">Millville, NJ</div>
+        <div class="price">Ask for details</div>
+        <div class="spacer"></div>
+        <a class="btn btn-green" href="https://wa.me/17325230101?text=Hi%20APF%2C%20what%20rentals%20are%20available%3F" target="_blank" rel="noopener">Ask about availability on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="owners" style="padding-top:20px">
+  <div class="wrap owners-grid">
+    <div>
+      <div class="eyebrow">For owners</div>
+      <h2>A steady hand for your rental</h2>
+      <p class="lead">From move-in to the next renovation. Tell us where your property is, how many units you have and what you'd like us to handle.</p>
+      <div class="services">
+        <div class="service">
+          <h3>Rental management</h3>
+          <p>We coordinate with residents, track rent payments and keep lease documents together. Invited owners can review charges for their properties online.</p>
+        </div>
+        <div class="service">
+          <h3>Tenant screening</h3>
+          <p>Applications, screening and lease signing handled for you, so the right resident moves in.</p>
+        </div>
+        <div class="service">
+          <h3>Maintenance &amp; coordination</h3>
+          <p>Residents report repairs online. We coordinate the work and ask for owner approval before booking a licensed specialist.</p>
+        </div>
+        <div class="service">
+          <h3>Renovations &amp; make-ready</h3>
+          <p>Planning a renovation between leases? We can help define the scope, coordinate trades and follow up on completed work.</p>
+        </div>
+      </div>
+      <div class="owners-cta">
+        <a class="btn btn-green" href="https://wa.me/17325230101?text=I%27d%20like%20a%20property%20management%20quote." target="_blank" rel="noopener">Get a quote on WhatsApp</a>
+      </div>
+    </div>
+    <aside class="process">
+      <h3>A calm, clear process</h3>
+      <div class="step"><div class="num">1</div><div><div class="st">Tell us about your property</div><div class="sp">Where it is, how many units, and what you'd like handled.</div></div></div>
+      <div class="step"><div class="num">2</div><div><div class="st">Walkthrough and plan</div><div class="sp">We see the home, agree on scope and set expectations in writing.</div></div></div>
+      <div class="step"><div class="num">3</div><div><div class="st">Screening and move-in</div><div class="sp">We place a screened resident and handle the lease and keys.</div></div></div>
+      <div class="step"><div class="num">4</div><div><div class="st">Ongoing care</div><div class="sp">Rent tracked, repairs coordinated, and charges visible to you online.</div></div></div>
+    </aside>
+  </div>
+</section>
+
+<section id="residents" class="residents">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">For residents</div>
+      <h2>Living here should feel easy</h2>
+      <p class="note">Your rental account — rent, repairs and documents in one place.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="27" rx="3"/><line x1="5" y1="19" x2="43" y2="19"/><line x1="11" y1="30" x2="20" y2="30"/></svg>
+        <h3>Pay rent</h3>
+        <p>How much rent do I owe? Sign in to RentRedi and open Payments due. Review the charges and due dates for your unit before paying.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 48 48"><path d="M30 8 a9 9 0 1 0 9 12 L24 35 a3.5 3.5 0 0 1-5-5 L34 15 a9 9 0 0 0-4-7z"/><circle cx="15" cy="35" r="2.4"/></svg>
+        <h3>Request maintenance</h3>
+        <p>Open Maintenance in your RentRedi account. Describe the issue, where it is in your home and when it started. Include a photo if available.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 48 48"><path d="M12 5 h17 l8 8 v30 H12 z"/><path d="M29 5 v8 h8"/><line x1="18" y1="24" x2="31" y2="24"/><line x1="18" y1="31" x2="31" y2="31"/></svg>
+        <h3>Lease documents</h3>
+        <p>Look under Documents in RentRedi for files APF has shared. If you need to send us an existing lease, message APF through your account for upload instructions.</p>
+      </div>
+    </div>
+    <a class="wide-btn" href="https://www.rentredi.com" target="_blank" rel="noopener">Open your rental account in RentRedi</a>
+    <p style="margin-top:18px;color:var(--muted);font-size:15px">Haven't received an invitation? Contact APF with your name and property address so we can check your invitation. Please keep bank details and passwords out of messages.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Contact APF</div>
+      <h2>See what fits</h2>
+      <p class="lead">Let's talk. Tell us about your property or your question — we answer during business hours.</p>
+      <div class="contact-lines">
+        <div><div class="lbl">Phone</div><a href="tel:+17325230101">(732) 523-0101</a></div>
+        <div><div class="lbl">Email</div><a href="mailto:office@apfmanagement.com">office@apfmanagement.com</a></div>
+        <div style="margin-top:10px"><a class="btn btn-cream" href="https://wa.me/17325230101" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+      </div>
+    </div>
+    <form class="form-panel" id="contactForm">
+      <label for="f-name">Name</label>
+      <input id="f-name" type="text" autocomplete="name" placeholder="Your name">
+      <label for="f-email">Email</label>
+      <input id="f-email" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="f-phone">Phone</label>
+      <input id="f-phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555">
+      <label for="f-msg">Tell us about your property or question</label>
+      <textarea id="f-msg" placeholder="Address, units, and what you'd like us to handle"></textarea>
+      <button class="btn btn-cream" type="submit">Send message</button>
+      <a class="text-instead" href="https://wa.me/17325230101" target="_blank" rel="noopener">Text us instead →</a>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="APF Management">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 L24 6 L42 22"/><path d="M11 20 V42 H37 V20"/><path d="M19 42 V28 a5 5 0 0 1 10 0 V42"/></svg>
+          <span class="wordmark"><span class="apf">APF</span><br><span class="mgmt">MANAGEMENT</span></span>
+        </a>
+        <p class="foot-blurb">APF manages rent collection, maintenance and renovations for single-family homes and multifamily buildings across New Jersey.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#rentals">Available rentals</a></li>
+          <li><a href="#owners">For owners</a></li>
+          <li><a href="#residents">For residents</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+17325230101">(732) 523-0101</a></li>
+          <li><a href="mailto:office@apfmanagement.com">office@apfmanagement.com</a></li>
+          <li><a href="https://wa.me/17325230101" target="_blank" rel="noopener">WhatsApp chat</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 APF Management · New Jersey Property Management</div>
+  </div>
+</footer>
+
+<script>
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){ nav.classList.toggle('open'); });
+  nav.addEventListener('click', function(e){ if(e.target.tagName === 'A'){ nav.classList.remove('open'); } });
+
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var msg = document.getElementById('f-msg').value.trim();
+    var lines = ['Hi APF,'];
+    if(msg){ lines.push(msg); }
+    var who = [];
+    if(name){ who.push('Name: ' + name); }
+    if(phone){ who.push('Phone: ' + phone); }
+    if(email){ who.push('Email: ' + email); }
+    if(who.length){ lines.push(who.join(' · ')); }
+    var url = 'https://wa.me/17325230101?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
